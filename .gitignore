@@ -1,0 +1,6 @@
+__pycache__/
+**/__pycache__/
+*.pyc
+data/
+.screenshots/
+新在途标准版（邱）.xlsx

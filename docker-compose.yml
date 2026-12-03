@@ -1,0 +1,14 @@
+services:
+  procure-track:
+    image: ghcr.io/xushier/procure-track:latest
+    container_name: procure-track
+    restart: unless-stopped
+    ports:
+      - "8080:8000"
+    environment:
+      # 首次启动时创建的管理员密码，创建后可删除该变量
+      - INITIAL_ADMIN_PASSWORD=${INITIAL_ADMIN_PASSWORD:-admin123}
+      - TZ=Asia/Shanghai
+    volumes:
+      # 数据持久化目录：数据库与备份文件保存在宿主机 ./data
+      - ./data:/data
