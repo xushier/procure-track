@@ -28,11 +28,20 @@ from pydantic import BaseModel
 
 from . import db, excel_io, security
 
-APP_VERSION = "1.1.3"
+APP_VERSION = "1.1.4"
 APP_BUILD = "2026-12-03"
 BASE_DIR = db.BASE_DIR
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 CHANGELOG = [
+    {
+        "version": "1.1.4",
+        "date": "2026-12-03",
+        "title": "恢复逻辑加固",
+        "items": [
+            "恢复改为整库文件替换，并自动清理旧的 wal/shm 文件",
+            "恢复前校验备份中的订单数量，空备份直接拒绝，避免误清空现有数据",
+        ],
+    },
     {
         "version": "1.1.3",
         "date": "2026-12-03",
@@ -1258,24 +1267,41 @@ async def restore_backup(
                     "SELECT name FROM sqlite_master WHERE type = 'table'"
                 ).fetchall()
             }
+            source_orders = (
+                probe.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+                if "orders" in tables
+                else 0
+            )
             probe.close()
         except sqlite3.DatabaseError as exc:
             raise HTTPException(status_code=400, detail="备份文件不是有效的 SQLite 数据库") from exc
         required = {"users", "orders", "settings", "logs", "sessions"}
         if not required.issubset(tables):
             raise HTTPException(status_code=400, detail="备份文件结构不完整，无法恢复")
+        if not source_orders:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "备份文件中没有订单数据，恢复已取消。"
+                    "请在源库停止服务后再复制数据库，或使用源系统的“下载备份”功能生成完整备份"
+                ),
+            )
 
+        # 直接用上传文件替换数据库，同时清理旧的 wal/shm，
+        # 避免备份数据被旧日志覆盖或滞留在 wal 中。
         with db.LOCK:
-            source = sqlite3.connect(temp_path)
+            for suffix in ("", "-wal", "-shm"):
+                path = db.DB_PATH + suffix
+                if os.path.exists(path):
+                    os.remove(path)
+            with open(db.DB_PATH, "wb") as handle:
+                handle.write(content)
             target = db.connect()
             try:
-                source.backup(target)
-                target.commit()
                 target.execute("PRAGMA wal_checkpoint(TRUNCATE)")
                 order_count = target.execute("SELECT COUNT(*) AS c FROM orders").fetchone()["c"]
             finally:
                 target.close()
-                source.close()
         db.init_db()
         db.add_log(
             user["username"],
@@ -1287,10 +1313,7 @@ async def restore_backup(
     finally:
         if os.path.exists(temp_path):
             os.remove(temp_path)
-    if order_count:
-        message = f"数据恢复成功，共 {order_count} 条订单，请重新登录"
-    else:
-        message = "恢复完成，但备份文件中没有订单数据，请确认上传的是包含数据的备份"
+    message = f"数据恢复成功，共 {order_count} 条订单，请重新登录"
     return {"ok": True, "message": message, "orders": order_count}
 
 

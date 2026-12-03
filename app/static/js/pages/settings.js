@@ -1,5 +1,5 @@
-import { api, downloadFile } from "../api.js?v=1.1.3";
-import { esc, icon, loadingState, confirmDialog, formatBytes, openModal, toast } from "../ui.js?v=1.1.3";
+import { api, downloadFile } from "../api.js?v=1.1.4";
+import { esc, icon, loadingState, confirmDialog, formatBytes, openModal, toast } from "../ui.js?v=1.1.4";
 
 let root = null;
 let ctxRef = null;
