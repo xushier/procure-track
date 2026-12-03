@@ -28,11 +28,20 @@ from pydantic import BaseModel
 
 from . import db, excel_io, security
 
-APP_VERSION = "1.1.2"
+APP_VERSION = "1.1.3"
 APP_BUILD = "2026-12-03"
 BASE_DIR = db.BASE_DIR
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 CHANGELOG = [
+    {
+        "version": "1.1.3",
+        "date": "2026-12-03",
+        "title": "恢复体验优化",
+        "items": [
+            "备份恢复完成后显示恢复的订单数量，备份为空时会明确提示",
+            "恢复时自动合并 WAL 日志，避免数据滞留在 wal 文件中",
+        ],
+    },
     {
         "version": "1.1.2",
         "date": "2026-12-03",
@@ -1261,6 +1270,9 @@ async def restore_backup(
             target = db.connect()
             try:
                 source.backup(target)
+                target.commit()
+                target.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                order_count = target.execute("SELECT COUNT(*) AS c FROM orders").fetchone()["c"]
             finally:
                 target.close()
                 source.close()
@@ -1269,13 +1281,17 @@ async def restore_backup(
             user["username"],
             "恢复备份",
             "数据备份",
-            "使用上传的数据库文件恢复系统数据",
+            f"使用上传的数据库文件恢复系统数据，共 {order_count} 条订单",
             security.client_ip(request),
         )
     finally:
         if os.path.exists(temp_path):
             os.remove(temp_path)
-    return {"ok": True, "message": "数据已恢复，请重新登录"}
+    if order_count:
+        message = f"数据恢复成功，共 {order_count} 条订单，请重新登录"
+    else:
+        message = "恢复完成，但备份文件中没有订单数据，请确认上传的是包含数据的备份"
+    return {"ok": True, "message": message, "orders": order_count}
 
 
 # ---------------------------------------------------------------------------

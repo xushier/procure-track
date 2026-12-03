@@ -1,9 +1,9 @@
-import { api, downloadFile } from "../api.js?v=1.1.2";
+import { api, downloadFile } from "../api.js?v=1.1.3";
 import {
   confirmDialog, debounce, emptyState, esc, fmtDate, fmtMoney, fmtNumber,
   icon, loadingState, openModal, paginationHtml, statusBadge, toast,
-} from "../ui.js?v=1.1.2";
-import { createCombobox, createDatePicker, createSelect } from "../controls.js?v=1.1.2";
+} from "../ui.js?v=1.1.3";
+import { createCombobox, createDatePicker, createSelect } from "../controls.js?v=1.1.3";
 
 const LS_VIEW = "qhe-orders-view";
 const LS_COLUMNS = "qhe-orders-columns";

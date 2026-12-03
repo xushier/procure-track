@@ -1,5 +1,5 @@
-import { api, downloadFile } from "../api.js?v=1.1.2";
-import { esc, icon, loadingState, confirmDialog, formatBytes, openModal, toast } from "../ui.js?v=1.1.2";
+import { api, downloadFile } from "../api.js?v=1.1.3";
+import { esc, icon, loadingState, confirmDialog, formatBytes, openModal, toast } from "../ui.js?v=1.1.3";
 
 let root = null;
 let ctxRef = null;
@@ -214,9 +214,9 @@ function bindEvents() {
       body: `<div class="table-loading"><span class="spinner"></span>正在校验备份并恢复数据库，请勿关闭页面…</div>`,
     });
     try {
-      await api("/api/backup/restore", { method: "POST", body });
+      const result = await api("/api/backup/restore", { method: "POST", body });
       modal.close();
-      toast("数据已恢复，页面即将刷新", "success");
+      toast(result.message || "数据已恢复，页面即将刷新", result.orders ? "success" : "warn");
       setTimeout(() => location.reload(), 1200);
     } catch (error) {
       modal.close();
