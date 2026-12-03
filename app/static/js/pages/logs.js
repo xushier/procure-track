@@ -1,8 +1,8 @@
-import { api } from "../api.js?v=1.1.1";
+import { api } from "../api.js?v=1.1.2";
 import {
   debounce, emptyState, esc, icon, loadingState, logTone, paginationHtml, toast,
-} from "../ui.js?v=1.1.1";
-import { createSelect } from "../controls.js?v=1.1.1";
+} from "../ui.js?v=1.1.2";
+import { createSelect } from "../controls.js?v=1.1.2";
 
 const state = { page: 1, pageSize: 20, q: "", username: "", action: "" };
 let options = { users: [], actions: [] };

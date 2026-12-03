@@ -19,7 +19,6 @@ DEFAULT_SETTINGS = {
     "site_subtitle": "采购订单 · 在途跟踪",
     "logo": "",
     "warning_days": "3",
-    "initialized": "0",
 }
 
 

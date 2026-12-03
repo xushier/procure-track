@@ -28,13 +28,19 @@ from pydantic import BaseModel
 
 from . import db, excel_io, security
 
-APP_VERSION = "1.1.1"
+APP_VERSION = "1.1.2"
 APP_BUILD = "2026-12-03"
 BASE_DIR = db.BASE_DIR
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
-SEED_FILE = os.environ.get("SEED_FILE") or os.path.join(BASE_DIR, "seed.xlsx")
-
 CHANGELOG = [
+    {
+        "version": "1.1.2",
+        "date": "2026-12-03",
+        "title": "部署调整",
+        "items": [
+            "移除内置初始化数据，首次启动数据库为空，可通过备份恢复或 Excel 导入初始化",
+        ],
+    },
     {
         "version": "1.1.1",
         "date": "2026-12-03",
@@ -155,35 +161,10 @@ def insert_orders(conn, orders, username):
         conn.executemany(ORDER_INSERT_SQL, payload)
 
 
-def seed_initial_data():
-    settings = db.get_settings()
-    if settings.get("initialized") == "1":
-        return
-    with db.db() as conn:
-        count = conn.execute("SELECT COUNT(*) AS c FROM orders").fetchone()["c"]
-    if count == 0 and os.path.exists(SEED_FILE):
-        try:
-            with open(SEED_FILE, "rb") as handle:
-                orders, skipped = excel_io.parse_orders_file(handle.read())
-            if orders:
-                with db.LOCK, db.db() as conn:
-                    insert_orders(conn, orders, "系统")
-                db.add_log(
-                    "系统",
-                    "初始化导入",
-                    "采购订单",
-                    f"首次启动自动导入 {len(orders)} 条订单，跳过 {skipped} 行",
-                )
-        except Exception as exc:  # 初始化失败不阻塞启动
-            db.add_log("系统", "初始化导入失败", "采购订单", str(exc))
-    db.set_settings({"initialized": "1"})
-
-
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     db.init_db()
     ensure_admin()
-    seed_initial_data()
     yield
 
 

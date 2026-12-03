@@ -22,14 +22,12 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     DATA_DIR=/data \
-    SEED_FILE=/app/seed.xlsx \
     TZ=Asia/Shanghai
 
 WORKDIR /app
 
 COPY --from=deps /build/site-packages /usr/local/lib/python3.12/site-packages
 COPY app ./app
-COPY seed.xlsx ./seed.xlsx
 
 VOLUME ["/data"]
 

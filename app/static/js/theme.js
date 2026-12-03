@@ -1,4 +1,4 @@
-import { icon } from "./ui.js?v=1.1.1";
+import { icon } from "./ui.js?v=1.1.2";
 
 const ACCENTS = [
   { id: "blue", name: "海洋蓝", color: "#2563eb" },
