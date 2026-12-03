@@ -1,4 +1,4 @@
-import { esc, icon } from "../ui.js?v=1.1.4";
+import { esc, icon } from "../ui.js?v=1.1.5";
 
 const FEATURES = [
   { icon: "layers", title: "采购台账", desc: "集中维护采购订单，支持搜索、筛选、排序、列显隐与懒加载 / 分页浏览。" },

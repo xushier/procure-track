@@ -204,8 +204,8 @@ export function confirmDialog({ title = "请确认", message = "", confirmText =
       resolve(false);
     });
     modal.body.querySelector("[data-ok]").addEventListener("click", () => {
-      modal.close();
       resolve(true);
+      modal.close();
     });
   });
 }

@@ -1,9 +1,9 @@
-import { api } from "../api.js?v=1.1.4";
+import { api } from "../api.js?v=1.1.5";
 import {
   confirmDialog, debounce, emptyState, esc, fmtDate, fmtNumber, icon,
   loadingState, paginationHtml, toast,
-} from "../ui.js?v=1.1.4";
-import { createSelect } from "../controls.js?v=1.1.4";
+} from "../ui.js?v=1.1.5";
+import { createSelect } from "../controls.js?v=1.1.5";
 
 const state = { page: 1, pageSize: 20, q: "" };
 let currentData = null;

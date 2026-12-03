@@ -1,19 +1,19 @@
-import { api } from "./api.js?v=1.1.4";
-import { bindThemeControls, initTheme, themeControlsHtml } from "./theme.js?v=1.1.4";
-import { esc, icon, loadingState, openModal, toast } from "./ui.js?v=1.1.4";
-import * as OrdersPage from "./pages/orders.js?v=1.1.4";
-import * as TrashPage from "./pages/trash.js?v=1.1.4";
-import * as LogsPage from "./pages/logs.js?v=1.1.4";
-import * as UsersPage from "./pages/users.js?v=1.1.4";
-import * as SettingsPage from "./pages/settings.js?v=1.1.4";
-import * as AboutPage from "./pages/about.js?v=1.1.4";
+import { api } from "./api.js?v=1.1.5";
+import { bindThemeControls, initTheme, themeControlsHtml } from "./theme.js?v=1.1.5";
+import { esc, icon, loadingState, openModal, toast } from "./ui.js?v=1.1.5";
+import * as OrdersPage from "./pages/orders.js?v=1.1.5";
+import * as TrashPage from "./pages/trash.js?v=1.1.5";
+import * as LogsPage from "./pages/logs.js?v=1.1.5";
+import * as UsersPage from "./pages/users.js?v=1.1.5";
+import * as SettingsPage from "./pages/settings.js?v=1.1.5";
+import * as AboutPage from "./pages/about.js?v=1.1.5";
 
 const DEFAULT_META = {
   site_name: "在途采购管理",
   site_subtitle: "采购订单 · 在途跟踪",
   logo: "",
   warning_days: 3,
-  version: "1.1.4",
+  version: "1.1.5",
   changelog: [],
 };
 

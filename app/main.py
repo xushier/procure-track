@@ -28,11 +28,19 @@ from pydantic import BaseModel
 
 from . import db, excel_io, security
 
-APP_VERSION = "1.1.4"
+APP_VERSION = "1.1.5"
 APP_BUILD = "2026-12-03"
 BASE_DIR = db.BASE_DIR
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 CHANGELOG = [
+    {
+        "version": "1.1.5",
+        "date": "2026-12-03",
+        "title": "确认操作修复",
+        "items": [
+            "修复确认弹窗点击“确认”后仍按取消处理的问题，恢复备份、删除等确认操作现在会正常执行",
+        ],
+    },
     {
         "version": "1.1.4",
         "date": "2026-12-03",

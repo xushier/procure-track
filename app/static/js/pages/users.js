@@ -1,8 +1,8 @@
-import { api } from "../api.js?v=1.1.4";
+import { api } from "../api.js?v=1.1.5";
 import {
   confirmDialog, emptyState, esc, icon, loadingState, openModal, roleBadge, toast,
-} from "../ui.js?v=1.1.4";
-import { createSelect } from "../controls.js?v=1.1.4";
+} from "../ui.js?v=1.1.5";
+import { createSelect } from "../controls.js?v=1.1.5";
 
 let root = null;
 let ctxRef = null;
